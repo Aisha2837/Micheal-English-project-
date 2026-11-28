@@ -73,6 +73,15 @@ public class Student {
 
         this.program = newProgram;
     }
+    //Module Management
+    public void addModule(Module module){
+        if (module == null) {
+            throw new IllegalArgumentException("Invalid module");
+        }
+        if (!modules.contains(module)) {
+            modules.add(module);
+        }
+    }
 }
 
 
