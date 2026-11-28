@@ -46,7 +46,7 @@ public class Student {
     }
 
     public int getProgramID(){
-        return program.getProgramID();
+        return programme.getProgramID();
     }
 
     public List<Module> getModules() {
