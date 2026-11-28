@@ -1,7 +1,7 @@
 import java.util.HashMap;
 import java.util.ArrayList;
 
-public class Program {
+public class Programme {
 
     private int programID;
     private String programName;
@@ -15,7 +15,7 @@ public class Program {
 
     private static HashMap<Integer, String> levels = new HashMap<>();
 
-public Program(int programID, String programName, String programType, String programLevel, Department department)){
+public Programme(int programID, String programName, String programType, String programLevel, Department department)){
     this.programID = programID;
     this.programName = programName;
     this.programType = programType;

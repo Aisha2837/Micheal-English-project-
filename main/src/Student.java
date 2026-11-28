@@ -7,8 +7,9 @@ public class Student {
 
     //Attributes
     private String name;
-    private final String studentID;
-    private Program program;
+    private static int nextID = 1;
+    private final int studentID;
+    private Programme programme;
 
     private List<Module> modules;
     private Map<Module, String> grades;
@@ -17,10 +18,10 @@ public class Student {
     private Transcript transcript;
 
     //Constructor
-    public Student(String name, String studentID, Program program, Transcript transcirpt) {
+    public Student(String name, Programme programme, Transcript transcript) {
         this.name = name;
-        this.studentID = studentID;
-        this.program = program;
+        this.studentID = nextID++;
+        this.programme = programme;
 
         this.transcript = transcript;
 
@@ -36,12 +37,12 @@ public class Student {
         return name;
     }
 
-    public String getStudentID(){
+    public int getStudentID(){
         return studentID;
     }
 
-    public Program getProgram(){
-        return program;
+    public Programme getProgram(){
+        return programme;
     }
 
     public List<Module> getModules() {
@@ -63,15 +64,15 @@ public class Student {
         this.name = name;
     }
 
-    public void changeProgram(Program newProgram){
-        if (newProgram == null) {
+    public void changeProgram(Programme newProgramme){
+        if (newProgramme == null) {
             throw new IllegalArgumentException("Invalid program");
         }
-        if (this.program == newProgram){
+        if (this.programme == newProgramme){
             return;
         }
 
-        this.program = newProgram;
+        this.programme = newProgramme;
     }
     //Module Management
     public void addModule(Module module){
