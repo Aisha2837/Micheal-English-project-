@@ -11,6 +11,9 @@ public class Student {
     private final int studentID;
     private Programme programme;
 
+    private int yearOfStudy;
+    private int semester;
+
     private List<Module> modules;
     private Map<Module, String> grades;
     private Map<Module, List<String>> attemptedGrades;
@@ -18,10 +21,22 @@ public class Student {
     private Transcript transcript;
 
     //Constructor
-    public Student(String name, Programme programme, Transcript transcript) {
+    public Student(String name, Programme programme, Transcript transcript, int yearOfStudy, int semester) {
+
+        if (yearOfStudy < 1){
+            throw new IllegalArgumentException("Invalid year of study");
+        }
+
+        if (semester < 1 || semester > 2){
+            throw new IllegalArgumentException("Invalid semester");
+        }
+
         this.name = name;
         this.studentID = nextID++;
         this.programme = programme;
+
+        this.yearOfStudy = yearOfStudy;
+        this.semester = semester;
 
         this.transcript = transcript;
 
@@ -32,7 +47,6 @@ public class Student {
     }
 
     //Getters
-
     public String getName() {
         return name;
     }
@@ -52,11 +66,21 @@ public class Student {
     public List<Module> getModules() {
         return new ArrayList<>(modules);
     }
+
     public String getGrade(Module module){
         return grades.get(module);
     }
+
     public Transcript getTranscript() {
         return transcript;
+    }
+
+    public int getYearOfStudy(){
+        return yearOfStudy;
+    }
+
+    public int getSemester(){
+        return semester;
     }
 
     //Setters
