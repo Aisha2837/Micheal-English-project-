@@ -45,6 +45,10 @@ public class Student {
         return programme;
     }
 
+    public int getProgramID(){
+        return program.getProgramID();
+    }
+
     public List<Module> getModules() {
         return new ArrayList<>(modules);
     }

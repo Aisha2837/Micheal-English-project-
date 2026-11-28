@@ -36,4 +36,9 @@ public Programme(int programID, String programName, String programType, String p
 
     }
 
+    //Getters
+    public int getProgramID(){
+    return programID;
+    }
+
 }
