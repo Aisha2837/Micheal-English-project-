@@ -16,14 +16,18 @@ public class Student {
 
     private List<Module> modules;
     private Map<Module, String> grades;
-    private Map<Module, List<String>> attemptedGrades;
+    private Map<Module, List<GradeAttempt>> attemptedGrades;
 
     private Transcript transcript;
 
     //Constructor
     public Student(String name, Programme programme, Transcript transcript, int yearOfStudy, int semester) {
 
-        if (yearOfStudy < 1){
+        if (programme == null) {
+            throw new IllegalArgumentException("Invalid programme");
+        }
+
+        if (yearOfStudy < 1 || yearOfStudy > programme.getDuration()) {
             throw new IllegalArgumentException("Invalid year of study");
         }
 
@@ -44,6 +48,9 @@ public class Student {
         this.grades = new HashMap<>();
         this.attemptedGrades = new HashMap<>();
 
+        enrolModules();
+
+
     }
 
     //Getters
@@ -55,7 +62,7 @@ public class Student {
         return studentID;
     }
 
-    public Programme getProgram(){
+    public Programme getProgramme(){
         return programme;
     }
 
@@ -69,6 +76,28 @@ public class Student {
 
     public String getGrade(Module module){
         return grades.get(module);
+    }
+
+    public List<GradeAttempt> getAttemptedGrades(Module module) {
+
+        if (module == null) {
+            throw new IllegalArgumentException("Invalid module");
+        }
+
+        return new ArrayList<>(
+                attemptedGrades.getOrDefault(module, new ArrayList<>())
+        );
+    }
+
+    public List<GradeAttempt> getAllGradeAttempts() {
+
+        List<GradeAttempt> allAttempts = new ArrayList<>();
+
+        for (List<GradeAttempt> attempts : attemptedGrades.values()) {
+            allAttempts.addAll(attempts);
+        }
+
+        return allAttempts;
     }
 
     public Transcript getTranscript() {
@@ -102,6 +131,7 @@ public class Student {
 
         this.programme = newProgramme;
     }
+
     //Module Management
     public void addModule(Module module){
         if (module == null) {
@@ -110,6 +140,70 @@ public class Student {
         if (!modules.contains(module)) {
             modules.add(module);
         }
+    }
+
+    public void enrolModules(){
+        for (Module module : programme.getModules(yearOfStudy, semester)){
+            addModule(module);
+        }
+    }
+
+    public void removeModule(Module module) {
+         if (module == null) {
+            throw new IllegalArgumentException("Invalid module");
+         }
+
+         modules.remove(module);
+    }
+
+    public void progressSemester(){
+
+        if (yearOfStudy == programme.getDuration() && semester == 2){
+            throw new IllegalStateException("Final semester reached");
+        }
+
+        if (semester == 1){
+            semester = 2;
+        } else {
+            yearOfStudy++;
+            semester = 1;
+        }
+
+        modules.clear();
+        enrolModules();
+    }
+
+    //Grade Management
+    public void submitGrade(Module module, String grade) {
+
+        if (module == null) {
+            throw new IllegalArgumentException("Invalid module");
+        }
+
+        if (!modules.contains(module)) {
+            throw new IllegalArgumentException("Student not enrolled in module");
+        }
+
+        if (grade == null || grade.trim().isEmpty()) {
+            throw new IllegalArgumentException("Invalid grade");
+        }
+
+        grade = grade.trim().toUpperCase(java.util.Locale.ROOT);
+
+        Grade.valueOf(grade);
+
+        GradeAttempt attempt = new GradeAttempt(
+                module, grade, yearOfStudy, semester
+        );
+
+        grades.put(module, grade);
+
+        attemptedGrades.computeIfAbsent(module, key -> new ArrayList<>())
+                .add(attempt);
+    }
+
+    private double getQualityPoints(String grade) {
+        return Grade.valueOf(grade).getQualityPoints();
     }
 }
 
