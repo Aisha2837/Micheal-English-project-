@@ -93,6 +93,15 @@ public Programme(int programmeID, String programmeName, ProgrammeType programmeT
     return semester >= 1 && semester <= getTotalSemester();
     }
 
+    public boolean isFinalSemester(int semester) {
+
+        if (!isValidSemester(semester)) {
+            throw new IllegalArgumentException("Invalid semester");
+        }
+
+        return semester == getTotalSemester();
+    }
+
     //Setters
     public void setProgrammeName(String programmeName) {
 
@@ -105,8 +114,8 @@ public Programme(int programmeID, String programmeName, ProgrammeType programmeT
 
     public void setDepartment(Department department) {
     
-        if (programmeName == null) {
-            throw new IllegalArgumentException("Invalid programme name");
+        if (department == null) {
+            throw new IllegalArgumentException("Invalid department");
         }
 
         this.department = department;
