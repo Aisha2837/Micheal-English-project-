@@ -59,8 +59,8 @@ public class Student {
         return programme;
     }
 
-    public int getProgramID(){
-        return programme.getProgramID();
+    public int getProgrammeID(){
+        return programme.getProgrammeID();
     }
 
     public List<Module> getModules() {
@@ -92,7 +92,7 @@ public class Student {
         this.name = name;
     }
 
-    public void changeProgram(Programme newProgramme){
+    public void changeProgramme(Programme newProgramme){
         if (newProgramme == null) {
             throw new IllegalArgumentException("Invalid program");
         }
