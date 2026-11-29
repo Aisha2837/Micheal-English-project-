@@ -6,16 +6,12 @@ import java.util.List;
 
 /**
  * Generates a transcript of a student's academic record.
- *
- * <p>A transcript lists, for the student's current programme, every recorded
- * grade attempt grouped by year and semester, together with the semester QCA,
- * the yearly QCA and the cumulative QCA. It does not store any grades itself:
- * all data is read from the {@link Student}, so the transcript is always
- * up to date.</p>
- *
- * <p>The transcript can be produced as formatted text (for the command line
- * interface) or exported to a CSV file.</p>
+ * A transcript lists, for the student's current programme, every recorded grade attempt grouped by year and semester, together with the semester QCA, the yearly QCA and the cumulative QCA. It does not store any grades itself.
+ * All data is read from the {@link Student}, so the transcript is always up to date.</p>
+ 
+ * The transcript can be produced as formatted text (for the command line interface) or exported to a CSV file.
  */
+
 public class Transcript {
 
     private static final String LINE = "=".repeat(78);
@@ -45,13 +41,9 @@ public class Transcript {
         return student;
     }
 
-    // ------------------------------------------------------------------
-    // Text transcript
-    // ------------------------------------------------------------------
 
     /**
-     * Builds the full transcript: student details, results for every semester
-     * the student has reached, yearly QCA values and the cumulative QCA.
+     * Builds the full transcript: student details, results for every semester the student has reached, yearly QCA values and the cumulative QCA.
      *
      * @return the formatted transcript
      */
@@ -77,7 +69,7 @@ public class Transcript {
 
     /**
      * Builds a transcript for a single semester only.
-     *
+     
      * @param year     year of study
      * @param semester semester (1 or 2)
      * @return the formatted semester transcript
@@ -135,15 +127,11 @@ public class Transcript {
         sb.append(String.format("SEMESTER QCA: %.2f%n%n", student.calculateSemesterQCA(year, semester)));
     }
 
-    // ------------------------------------------------------------------
-    // CSV export
-    // ------------------------------------------------------------------
 
     /**
      * Exports the transcript to a CSV file with one row per grade attempt.
      * Columns: studentId, year, semester, moduleCode, moduleName, credits,
      * grade, attemptType.
-     *
      * @param filePath path of the CSV file to create (overwritten if it exists)
      * @throws IOException if the file cannot be written
      */
@@ -171,9 +159,7 @@ public class Transcript {
         }
     }
 
-    // ------------------------------------------------------------------
-    // Helpers
-    // ------------------------------------------------------------------
+    
 
     private List<GradeAttempt> sortedAttempts(List<GradeAttempt> attempts) {
         attempts.sort(Comparator.comparing((GradeAttempt a) -> a.getModule().getCourseID())
