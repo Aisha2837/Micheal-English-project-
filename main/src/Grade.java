@@ -1,26 +1,32 @@
 public enum Grade {
-    A1(4.00),
-    A2(3.60),
-    B1(3.20),
-    B2(3.00),
-    B3(2.80),
-    C1(2.60),
-    C2(2.40),
-    C3(2.00),
-    D1(1.60),
-    F(0.00),
-    NG(0.00);
 
-    //Attribute
+    A1(4.00, true),
+    A2(3.60, true),
+    B1(3.20, true),
+    B2(3.00, true),
+    B3(2.80, true),
+    C1(2.60, true),
+    C2(2.40, true),
+    C3(2.00, true),
+    D1(1.60, true),
+    F(0.00, true),
+    NG(0.00, true),
+    P(0.00, false),
+    N(0.00, false);
+
     private final double qualityPoints;
+    private final boolean countsTowardsQCA;
 
-    //Constructor
-    Grade(double qualityPoints) {
+    Grade(double qualityPoints, boolean countsTowardsQCA) {
         this.qualityPoints = qualityPoints;
+        this.countsTowardsQCA = countsTowardsQCA;
     }
 
-    //Getter
     public double getQualityPoints() {
         return qualityPoints;
+    }
+
+    public boolean countsTowardsQCA() {
+        return countsTowardsQCA;
     }
 }
