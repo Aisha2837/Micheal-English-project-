@@ -18,4 +18,35 @@ public class Module {
         this.credits = credits;
         this.semester = semester;
     }
+
+    //Getters
+
+    public String getCourseID() {
+        return courseID;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getCredits() {
+        return credits;
+    }
+
+    public int getSemester() {
+        return semester;
+    }
+
+    //Setters 
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setCredits(int credits) {
+        this.credits = credits;
+    }
+
+    public void setSemester(int semester) {
+        this.semester = semester;
+    }
 }
