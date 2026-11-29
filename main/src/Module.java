@@ -5,5 +5,17 @@ public class Module {
     private int credits;
     private int semester; 
 
+    //Constructors 
+
+    /**Creates a standard 6-credit module */
+    public Module(String courseID, String name, int semester) {
+        this(courseID, name, 6, semester);
+    }
     
+    public Module(String courseID, String name, int credits, int semester) {
+        this.courseID = courseID;
+        this.name = name;
+        this.credits = credits;
+        this.semester = semester;
+    }
 }
