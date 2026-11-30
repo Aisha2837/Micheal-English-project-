@@ -73,7 +73,7 @@ public class Faculty {
     public void addModule(Module module) {
         if (!modules.contains(module)) {
             modules.add(module);
-        }
+        } 
     }
 
     /**
