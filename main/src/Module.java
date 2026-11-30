@@ -43,10 +43,20 @@ public class Module {
     }
 
     public void setCredits(int credits) {
+        if (credits < 0) {
+            throw new IllegalArgumentException("Credits must be above 0");
+        }
         this.credits = credits;
     }
 
     public void setSemester(int semester) {
+        if (semester != 1 && semester != 2) {
+            throw new IllegalArgumentException("Semester must be either 1 or 2");
+        }
         this.semester = semester;
+    }
+
+    public String toString() {
+        return courseID + " - " + name + " (" + credits + " credits )";
     }
 }
