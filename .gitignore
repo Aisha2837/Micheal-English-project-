@@ -1,3 +1,7 @@
 *.class #ignores complied java files which are generated and shouldn't be in the repo
 *.ctxt #ignores bluej's context files
 docs/ #ignored the generated javadoc folder
+# exported transcripts from running main
+output/
+# Maven build output
+target/

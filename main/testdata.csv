@@ -1,0 +1,98 @@
+# Test data for main.java. Rows are processed top to bottom; lines starting with # are ignored.
+# Fields containing commas are wrapped in "double quotes".
+#
+# DEPARTMENT,id,name
+# PROGRAMME,id,name,type,level,departmentId
+# MODULE,programmeId,year,semester,courseId,name,credits
+# STUDENT,name,programmeId,year,semester,expected             (expected = OK or REJECT)
+# FACULTY,facultyId,name,courseIds separated by ;
+# GRADE,studentName,courseId,grade,attemptType,facultyId,expected
+# QCA,studentName,year,semester,expectedQCA                    (year 0 = cumulative QCA)
+# PROGRESS,studentName,expected                                (moves student to the next semester)
+# REVIEW,programmeId,expectedStudentCount                      (Department.reviewProgression)
+
+DEPARTMENT,1,Computer Science
+
+PROGRAMME,100,BSc Computer Science,TAUGHT,UNDERGRADUATE,1
+PROGRAMME,200,MSc Data Science,TAUGHT,POSTGRADUATE,1
+
+# --- BSc modules ---
+MODULE,100,1,1,CS1001,Intro to Programming,6
+MODULE,100,1,1,CS1002,Computer Systems,6
+MODULE,100,1,1,CS1003,"Maths for Computing, Part 1",6
+MODULE,100,1,2,CS1004,Data Structures,6
+MODULE,100,1,2,CS1005,Databases,6
+MODULE,100,2,1,CS2001,Algorithms,6
+
+# --- MSc modules ---
+MODULE,200,1,1,DS6001,Machine Learning,9
+MODULE,200,1,1,DS6002,Statistics,9
+MODULE,200,1,2,DS6003,Dissertation,30
+
+# --- Faculty ---
+FACULTY,F001,Dr Lee,CS1001;CS1002;CS1003
+FACULTY,F002,Dr Okafor,CS1004;CS1005;CS2001
+FACULTY,F003,Dr Chen,DS6001;DS6002;DS6003
+
+# --- Students (valid) ---
+STUDENT,Ann Murphy,100,1,1,OK
+STUDENT,Bob Kelly,100,1,2,OK
+STUDENT,Cara Byrne,100,2,1,OK
+STUDENT,Dan Walsh,200,1,1,OK
+
+# --- Students (invalid) ---
+STUDENT,,100,1,1,REJECT
+STUDENT,Eve Year5,100,5,1,REJECT
+STUDENT,Fay Sem3,100,1,3,REJECT
+STUDENT,Gus NoProgramme,999,1,1,REJECT
+
+# --- Ann: original grades, annual repeat (capped at C3), link-in repeat ---
+GRADE,Ann Murphy,CS1001,B2,ORIGINAL,F001,OK
+GRADE,Ann Murphy,CS1002,F,ORIGINAL,F001,OK
+GRADE,Ann Murphy,CS1003,A2,ORIGINAL,F001,OK
+GRADE,Ann Murphy,CS1002,A1,ANNUAL_REPEAT,F001,OK
+GRADE,Ann Murphy,CS1003,A1,LINK_IN_REPEAT,F001,OK
+# Ann: rules that must be rejected
+GRADE,Ann Murphy,CS1001,A1,ORIGINAL,F001,REJECT
+GRADE,Ann Murphy,CS1001,B1,ANNUAL_REPEAT,F001,REJECT
+GRADE,Ann Murphy,CS1001,Z9,LINK_IN_REPEAT,F001,REJECT
+GRADE,Ann Murphy,CS1004,B1,ORIGINAL,F002,REJECT
+GRADE,Ann Murphy,CS1003,B1,LINK_IN_REPEAT,F002,REJECT
+
+# --- Bob: P grade must not count towards QCA ---
+GRADE,Bob Kelly,CS1004,P,ORIGINAL,F002,OK
+GRADE,Bob Kelly,CS1005,B3,ORIGINAL,F002,OK
+GRADE,Bob Kelly,CS1001,B1,ORIGINAL,F001,REJECT
+
+# --- Cara: NG is eligible for annual repeat, result capped at C3 ---
+GRADE,Cara Byrne,CS2001,NG,ORIGINAL,F002,OK
+GRADE,Cara Byrne,CS2001,B3,ANNUAL_REPEAT,F002,OK
+
+# --- Dan (postgraduate) ---
+GRADE,Dan Walsh,DS6001,A1,ORIGINAL,F003,OK
+GRADE,Dan Walsh,DS6002,B1,ORIGINAL,F003,OK
+GRADE,Dan Walsh,DS6003,A1,ORIGINAL,F003,REJECT
+
+# --- Student that does not exist ---
+GRADE,Nobody,CS1001,A1,ORIGINAL,F001,REJECT
+
+# --- QCA checks ---
+# Ann: B2(3.0) + C3(2.0) + A1(4.0) over 3 equal modules = 3.0
+QCA,Ann Murphy,1,1,3.0
+QCA,Ann Murphy,0,0,3.0
+# Bob: P is ignored, B3 = 2.8
+QCA,Bob Kelly,1,2,2.8
+# Cara: NG repeated with B3 is capped at C3 = 2.0
+QCA,Cara Byrne,2,1,2.0
+# Dan: (4.0*9 + 3.2*9) / 18 = 3.6
+QCA,Dan Walsh,1,1,3.6
+
+# --- Progression ---
+PROGRESS,Ann Murphy,OK
+PROGRESS,Dan Walsh,OK
+PROGRESS,Dan Walsh,REJECT
+
+# --- Department progression review ---
+REVIEW,100,3
+REVIEW,200,1
+REVIEW,999,0

@@ -88,7 +88,8 @@ public class Faculty {
     /**
      * Submits a grade for a student in one of this lecturer's modules.
      * The Student class checks the rest (enrolled in the module,
-     * no duplicate original grade, allowed to repeat).
+     * no duplicate original grade, allowed to repeat). If a rule is broken,
+     * a "Grade not submitted" message with the reason is printed.
      *
      * @param system      the record system holding students and modules
      * @param studentID   the student the grade is for
@@ -115,8 +116,14 @@ public class Faculty {
         }
 
         // 3. Give the grade to the student
-        student.submitGrade(module, grade, attemptType);
-        System.out.println("Grade submitted");
+        // The Student class rejects anything that breaks the grade rules,
+        // so report the reason instead of letting the exception escape
+        try {
+            student.submitGrade(module, grade, attemptType);
+            System.out.println("Grade submitted");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Grade not submitted: " + e.getMessage());
+        }
     }
 
     // Used when printing a faculty member

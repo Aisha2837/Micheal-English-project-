@@ -56,6 +56,23 @@ public class Module {
         this.semester = semester;
     }
 
+    /** Two modules are the same module if they have the same course ID. */
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof Module)) {
+            return false;
+        }
+        return java.util.Objects.equals(courseID, ((Module) other).courseID);
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hashCode(courseID);
+    }
+
     public String toString() {
         return courseID + " - " + name + " (" + credits + " credits )";
     }

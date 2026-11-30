@@ -119,7 +119,7 @@ public class Transcript {
                         module.getCourseID(),
                         truncate(module.getName(), 30),
                         module.getCredits(),
-                        attempt.getGrade(),
+                        student.getCountedGrade(attempt),
                         describe(attempt.getAttemptType())));
             }
         }
@@ -151,7 +151,7 @@ public class Transcript {
                                 + csv(module.getCourseID()) + ","
                                 + csv(module.getName()) + ","
                                 + module.getCredits() + ","
-                                + attempt.getGrade() + ","
+                                + student.getCountedGrade(attempt) + ","
                                 + attempt.getAttemptType());
                     }
                 }

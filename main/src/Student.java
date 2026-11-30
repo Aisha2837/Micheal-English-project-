@@ -166,14 +166,25 @@ public class Student {
         return effectiveGrade;
     }
 
-    private String selectEffectiveGrade(String previousGrade, GradeAttempt attempt) {
-        Grade newGrade = Grade.valueOf(attempt.getGrade());
+    /**
+     * The grade an attempt actually counts as. An annual repeat is capped at C3,
+     * so a repeat result better than C3 counts (and is shown) as C3.
+     * Every other attempt counts as the grade that was awarded.
+     */
+    public String getCountedGrade(GradeAttempt attempt) {
+        Grade grade = Grade.valueOf(attempt.getGrade());
 
         if (attempt.getAttemptType() == AttemptType.ANNUAL_REPEAT
-                && newGrade.countsTowardsQCA()
-                && newGrade.getQualityPoints() > 2.00) {
-            newGrade = Grade.C3;
+                && grade.countsTowardsQCA()
+                && grade.getQualityPoints() > 2.00) {
+            return Grade.C3.name();
         }
+
+        return grade.name();
+    }
+
+    private String selectEffectiveGrade(String previousGrade, GradeAttempt attempt) {
+        Grade newGrade = Grade.valueOf(getCountedGrade(attempt));
 
         if (previousGrade == null || attempt.getAttemptType() == AttemptType.ORIGINAL) {
             return newGrade.name();
