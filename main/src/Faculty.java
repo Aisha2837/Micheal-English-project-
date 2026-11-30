@@ -10,6 +10,43 @@ public class Faculty {
     private final String facultyID;
     private String name;
     private ArrayList<Module> modules; 
+/**
+ * creates a faculty member. 
+ * 
+ * @param facultyID the faculty member's ID
+ * @param name the faculty member's name
+ */
 
-    
+    public Faculty(String facultyID, String name) {
+        this.facultyID = facultyID;
+        this.name = name;
+        this.modules = new ArrayList<>();
+    }
+
+    //Getters
+    public String getFacultyID() {
+        return facultyID;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public ArrayList<Module> getModules() {
+        return modules;
+    }
+
+    //Setters
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void addModule(Module module) {
+        if (module == null) {
+            throw new IllegalArgumentException("Invalid module");
+        }
+        if (!modules.contains(module)) {
+            modules.add(module);
+        }
+    }
 }
