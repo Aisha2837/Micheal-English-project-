@@ -96,11 +96,119 @@ class RecordSystemTest {
     }
 
     @Test
+    void createdFacultyCanBeFoundById() {
+        RecordSystem system = new RecordSystem();
+
+        Faculty lecturer = system.createFaculty("F900", "Dr Lee");
+
+        assertSame(lecturer, system.findFaculty("F900"));
+    }
+
+    @Test
+    void duplicateOrInvalidFacultyIsRejected() {
+        RecordSystem system = new RecordSystem();
+        system.createFaculty("F900", "Dr Lee");
+
+        assertThrows(IllegalArgumentException.class, () -> system.createFaculty("F900", "Dr Chen"));
+        assertThrows(IllegalArgumentException.class, () -> system.createFaculty(" ", "Dr Chen"));
+        assertEquals("Dr Lee", system.findFaculty("F900").getName());
+        assertEquals(1, system.getFaculty().size());
+    }
+
+    @Test
+    void createdDepartmentCanBeFoundById() {
+        RecordSystem system = new RecordSystem();
+
+        Department dept = system.createDepartment(7, "Physics");
+
+        assertSame(dept, system.findDepartment(7));
+        assertEquals("Physics", dept.getName());
+        assertEquals(7, dept.getDepartmentID());
+    }
+
+    @Test
+    void duplicateOrInvalidDepartmentIsRejected() {
+        RecordSystem system = new RecordSystem();
+        system.createDepartment(7, "Physics");
+
+        assertThrows(IllegalArgumentException.class, () -> system.createDepartment(7, "Chemistry"));
+        assertThrows(IllegalArgumentException.class, () -> system.createDepartment(0, "Chemistry"));
+        assertThrows(IllegalArgumentException.class, () -> system.createDepartment(8, " "));
+        assertEquals(1, system.getDepartments().size());
+    }
+
+    @Test
+    void createdProgrammeIsRegisteredAndAddedToItsDepartment() {
+        RecordSystem system = new RecordSystem();
+        Department dept = system.createDepartment(Fixtures.uniqueId(), "Physics");
+        int id = Fixtures.uniqueId();
+
+        Programme programme = system.createProgramme(id, "BSc Physics", ProgrammeType.TAUGHT,
+                ProgrammeLevel.UNDERGRADUATE, dept.getDepartmentID());
+
+        assertSame(programme, system.findProgramme(id));
+        assertSame(dept, programme.getDepartment());
+        assertEquals(java.util.List.of(programme), dept.getProgrammes());
+    }
+
+    @Test
+    void programmeInAnUnknownDepartmentIsRejectedAndNotRegistered() {
+        RecordSystem system = new RecordSystem();
+        int id = Fixtures.uniqueId();
+
+        assertThrows(IllegalArgumentException.class, () -> system.createProgramme(id, "Lonely",
+                ProgrammeType.TAUGHT, ProgrammeLevel.UNDERGRADUATE, 424242));
+
+        assertNull(system.findProgramme(id));
+        assertTrue(system.getProgrammes().isEmpty());
+    }
+
+    @Test
+    void duplicateProgrammeIdIsRejected() {
+        RecordSystem system = new RecordSystem();
+        Department dept = system.createDepartment(Fixtures.uniqueId(), "Physics");
+        int id = Fixtures.uniqueId();
+        system.createProgramme(id, "BSc Physics", ProgrammeType.TAUGHT,
+                ProgrammeLevel.UNDERGRADUATE, dept.getDepartmentID());
+
+        assertThrows(IllegalArgumentException.class, () -> system.createProgramme(id, "Again",
+                ProgrammeType.TAUGHT, ProgrammeLevel.UNDERGRADUATE, dept.getDepartmentID()));
+        assertEquals(1, system.getProgrammes().size());
+    }
+
+    @Test
+    void listsAreSortedAndAreCopies() {
+        RecordSystem system = new RecordSystem();
+        system.createModule("CS3", "Three", 1);
+        system.createModule("CS1", "One", 1);
+        system.createModule("CS2", "Two", 1);
+        system.createFaculty("F2", "B");
+        system.createFaculty("F1", "A");
+        system.createDepartment(9, "Nine");
+        system.createDepartment(3, "Three");
+        Programme programme = Fixtures.undergraduate();
+        Student first = system.createStudent("Ann", programme, 1, 1);
+        Student second = system.createStudent("Bob", programme, 1, 1);
+
+        assertEquals("CS1", system.getModules().get(0).getCourseID());
+        assertEquals("CS3", system.getModules().get(2).getCourseID());
+        assertEquals("F1", system.getFaculty().get(0).getFacultyID());
+        assertEquals(3, system.getDepartments().get(0).getDepartmentID());
+        assertEquals(java.util.List.of(first, second), system.getStudents());
+
+        system.getStudents().clear();
+        assertEquals(2, system.getStudents().size());
+    }
+
+    @Test
     void unknownIdsReturnNull() {
         RecordSystem system = new RecordSystem();
 
         assertNull(system.findStudent(123456));
         assertNull(system.findModule("NOPE"));
+        assertNull(system.findFaculty("NOPE"));
+        assertNull(system.findDepartment(123456));
+        assertNull(system.findProgramme(123456));
     }
 
     @Test

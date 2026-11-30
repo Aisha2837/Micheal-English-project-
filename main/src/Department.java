@@ -36,6 +36,35 @@ public class Department {
     }
 
     /**
+     * Returns the department's ID.
+     *
+     * @return the department ID
+     */
+    public int getDepartmentID() {
+        return departmentID;
+    }
+
+    /**
+     * Returns the department's name.
+     *
+     * @return the name, e.g. "Computer Science"
+     */
+    public String getName() {
+        return name;
+    }
+
+    /**
+     * Lists the programmes in this department, in order of programme ID.
+     *
+     * @return a new list of the department's programmes
+     */
+    public ArrayList<Programme> getProgrammes() {
+        ArrayList<Programme> list = new ArrayList<>(programmes.values());
+        list.sort(java.util.Comparator.comparingInt(Programme::getProgrammeID));
+        return list;
+    }
+
+    /**
      * Adds a programme to this department. If a programme with the same ID is
      * already in the department, a message is printed and nothing is added.
      *

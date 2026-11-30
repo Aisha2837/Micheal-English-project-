@@ -57,6 +57,21 @@ class DepartmentTest {
     }
 
     @Test
+    void gettersReturnTheDetailsAndProgrammesInIdOrder() {
+        Department dept = new Department(5, "Computer Science");
+        Programme lowerId = new Programme(Fixtures.uniqueId(), "Lower", ProgrammeType.TAUGHT,
+                ProgrammeLevel.UNDERGRADUATE, dept);
+        Programme higherId = new Programme(Fixtures.uniqueId(), "Higher", ProgrammeType.TAUGHT,
+                ProgrammeLevel.UNDERGRADUATE, dept);
+        dept.addProgramme(higherId);   // added out of order on purpose
+        dept.addProgramme(lowerId);
+
+        assertEquals(5, dept.getDepartmentID());
+        assertEquals("Computer Science", dept.getName());
+        assertEquals(List.of(lowerId, higherId), dept.getProgrammes());
+    }
+
+    @Test
     void nullProgrammeCannotBeAdded() {
         Department dept = Fixtures.department();
 

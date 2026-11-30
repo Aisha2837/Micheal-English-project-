@@ -1,23 +1,34 @@
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.List;
 
 /**
- * The central store of every student and module.
+ * The central store of every student, module, faculty member, department and
+ * programme.
  *
- * Students and modules are created through createStudent and createModule,
- * which register them here as they are built. Create them this way
- * (not with "new Student" / "new Module") so the system can never miss one.
+ * Everything is created through the create methods (createStudent,
+ * createModule, createFaculty, createDepartment, createProgramme), which
+ * register the new object here as they build it. Create things this way
+ * (not with "new Student" / "new Module" ...) so the system can never miss one.
  */
 public class RecordSystem {
 
     // fields
     private HashMap<Integer, Student> students;
     private HashMap<String, Module> modules;
+    private HashMap<String, Faculty> faculty;
+    private HashMap<Integer, Department> departments;
+    private HashMap<Integer, Programme> programmes;
 
 
-    /** Creates an empty record system with no students or modules. */
+    /** Creates an empty record system with nothing registered. */
     public RecordSystem() {
         this.students = new HashMap<>();
         this.modules = new HashMap<>();
+        this.faculty = new HashMap<>();
+        this.departments = new HashMap<>();
+        this.programmes = new HashMap<>();
     }
 
 
@@ -81,6 +92,72 @@ public class RecordSystem {
 
 
     /**
+     * Creates a faculty member and registers it with the system.
+     *
+     * @param facultyID the faculty member's ID, e.g. "F001"
+     * @param name      the faculty member's name
+     * @return the new, registered faculty member
+     * @throws IllegalArgumentException if the details are invalid or the
+     *                                  faculty ID is already registered
+     */
+    public Faculty createFaculty(String facultyID, String name) {
+        Faculty member = new Faculty(facultyID, name);
+        if (faculty.containsKey(facultyID)) {
+            throw new IllegalArgumentException("Faculty ID already exists");
+        }
+        faculty.put(facultyID, member);
+        return member;
+    }
+
+
+    /**
+     * Creates a department and registers it with the system.
+     *
+     * @param departmentID the department's ID
+     * @param name         the department's name
+     * @return the new, registered department
+     * @throws IllegalArgumentException if the details are invalid or the
+     *                                  department ID is already registered
+     */
+    public Department createDepartment(int departmentID, String name) {
+        Department department = new Department(departmentID, name);
+        if (departments.containsKey(departmentID)) {
+            throw new IllegalArgumentException("Department ID already exists");
+        }
+        departments.put(departmentID, department);
+        return department;
+    }
+
+
+    /**
+     * Creates a programme, adds it to its department and registers it with
+     * the system.
+     *
+     * @param programmeID    the programme's ID
+     * @param name           the programme's name
+     * @param type           TAUGHT or RESEARCH
+     * @param level          UNDERGRADUATE or POSTGRADUATE
+     * @param departmentID   the ID of a department already in the system
+     * @return the new, registered programme
+     * @throws IllegalArgumentException if the details are invalid, the
+     *                                  department does not exist, or the
+     *                                  programme ID is already used
+     */
+    public Programme createProgramme(int programmeID, String name, ProgrammeType type,
+                                     ProgrammeLevel level, int departmentID) {
+        Department department = departments.get(departmentID);
+        if (department == null) {
+            throw new IllegalArgumentException("Department not found");
+        }
+
+        Programme programme = new Programme(programmeID, name, type, level, department);
+        department.addProgramme(programme);
+        programmes.put(programmeID, programme);
+        return programme;
+    }
+
+
+    /**
      * Finds a student by ID.
      *
      * @param studentID the student's ID
@@ -99,6 +176,99 @@ public class RecordSystem {
      */
     public Module findModule(String courseID) {
         return modules.get(courseID);
+    }
+
+
+    /**
+     * Finds a faculty member by ID.
+     *
+     * @param facultyID the faculty member's ID, e.g. "F001"
+     * @return the faculty member, or null if there is none with that ID
+     */
+    public Faculty findFaculty(String facultyID) {
+        return faculty.get(facultyID);
+    }
+
+
+    /**
+     * Finds a department by ID.
+     *
+     * @param departmentID the department's ID
+     * @return the department, or null if there is none with that ID
+     */
+    public Department findDepartment(int departmentID) {
+        return departments.get(departmentID);
+    }
+
+
+    /**
+     * Finds a programme by ID.
+     *
+     * @param programmeID the programme's ID
+     * @return the programme, or null if there is none with that ID
+     */
+    public Programme findProgramme(int programmeID) {
+        return programmes.get(programmeID);
+    }
+
+
+    /**
+     * Lists every student, in order of student ID.
+     *
+     * @return a new list of all students
+     */
+    public List<Student> getStudents() {
+        List<Student> list = new ArrayList<>(students.values());
+        list.sort(Comparator.comparingInt(Student::getStudentID));
+        return list;
+    }
+
+
+    /**
+     * Lists every module, in order of course ID.
+     *
+     * @return a new list of all modules
+     */
+    public List<Module> getModules() {
+        List<Module> list = new ArrayList<>(modules.values());
+        list.sort(Comparator.comparing(Module::getCourseID));
+        return list;
+    }
+
+
+    /**
+     * Lists every faculty member, in order of faculty ID.
+     *
+     * @return a new list of all faculty members
+     */
+    public List<Faculty> getFaculty() {
+        List<Faculty> list = new ArrayList<>(faculty.values());
+        list.sort(Comparator.comparing(Faculty::getFacultyID));
+        return list;
+    }
+
+
+    /**
+     * Lists every department, in order of department ID.
+     *
+     * @return a new list of all departments
+     */
+    public List<Department> getDepartments() {
+        List<Department> list = new ArrayList<>(departments.values());
+        list.sort(Comparator.comparingInt(Department::getDepartmentID));
+        return list;
+    }
+
+
+    /**
+     * Lists every programme, in order of programme ID.
+     *
+     * @return a new list of all programmes
+     */
+    public List<Programme> getProgrammes() {
+        List<Programme> list = new ArrayList<>(programmes.values());
+        list.sort(Comparator.comparingInt(Programme::getProgrammeID));
+        return list;
     }
 
 }
