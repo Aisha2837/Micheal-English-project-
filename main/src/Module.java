@@ -53,7 +53,11 @@ public class Module {
         return courseID;
     }
 
-    
+    /**
+     * Returns the module's name.
+     *
+     * @return the name, e.g. "Software Development"
+     */
     public String getName() {
         return name;
     }
