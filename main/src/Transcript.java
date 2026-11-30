@@ -7,7 +7,7 @@ import java.util.List;
 /**
  * Generates a transcript of a student's academic record.
  * A transcript lists, for the student's current programme, every recorded grade attempt grouped by year and semester, together with the semester QCA, the yearly QCA and the cumulative QCA. It does not store any grades itself.
- * All data is read from the {@link Student}, so the transcript is always up to date.</p>
+ * All data is read from the {@link Student}, so the transcript is always up to date.
  
  * The transcript can be produced as formatted text (for the command line interface) or exported to a CSV file.
  */
