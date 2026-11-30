@@ -24,19 +24,43 @@ public class Faculty {
     }
 
     //Getters 
+    /**
+     * Returns the faculty member's ID.
+     *
+     * @return the faculty ID, e.g. "F001"
+     */
     public String getFacultyID() {
         return facultyID;
     }
 
+    /**
+     * Returns the faculty member's name.
+     *
+     * @return the name
+     */
+
     public String getName() {
         return name;
     }
+
+    /**
+     * Returns the modules this faculty member teaches.
+     *
+     * @return the list of modules
+     */
 
     public ArrayList<Module> getModules() {
         return modules;
     }
 
     //Setters
+    
+    /**
+     * Changes the faculty member's name.
+     *
+     * @param name the new name
+     */
+
     public void setName(String name) {
         this.name = name;
     }
@@ -104,6 +128,7 @@ public class Faculty {
             System.out.println("You don't teach this module");
             return;
         }
+    }
 
         // 2. Find the module and the student
         Module module = system.findModule(courseID);
@@ -117,7 +142,12 @@ public class Faculty {
         // 3. Give the grade to the student
         student.submitGrade(module, grade, attemptType);
         System.out.println("Grade submitted");
-    }
+
+        /**
+     * Returns the faculty member as text for printing.
+     *
+     * @return e.g. "F001 Dr Murphy"
+     */
 
     // Used when printing a faculty member
     public String toString() {
