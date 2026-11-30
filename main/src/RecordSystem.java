@@ -33,4 +33,16 @@ public class RecordSystem {
         modules.put(module.getCourseID(), module);
     }
 
+
+    // find student by ID, null if not found
+    public Student findStudent(int studentID) {
+        return students.get(studentID);
+    }
+
+
+    // find module by course ID, null if not found
+    public Module findModule(String courseID) {
+        return modules.get(courseID);
+    }
+
 }
