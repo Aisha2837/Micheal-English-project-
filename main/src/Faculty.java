@@ -128,7 +128,6 @@ public class Faculty {
             System.out.println("You don't teach this module");
             return;
         }
-    }
 
         // 2. Find the module and the student
         Module module = system.findModule(courseID);
@@ -142,6 +141,7 @@ public class Faculty {
         // 3. Give the grade to the student
         student.submitGrade(module, grade, attemptType);
         System.out.println("Grade submitted");
+    }
 
         /**
      * Returns the faculty member as text for printing.
