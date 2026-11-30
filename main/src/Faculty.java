@@ -2,7 +2,7 @@ import java.util.ArrayList;
 
 /**
  * A faculty member (lecturer) at UL.
- * a membe can look up any student's transcript 
+ * a member can look up any student's transcript 
  * and submit grades for the modules they teach.
  */
 public class Faculty {
@@ -23,7 +23,7 @@ public class Faculty {
         this.modules = new ArrayList<>();
     }
 
-    //Getters
+    //Getters 
     public String getFacultyID() {
         return facultyID;
     }
@@ -41,12 +41,89 @@ public class Faculty {
         this.name = name;
     }
 
+    /**
+     * Adds a module to the list this lecturer teaches.
+     *
+     * @param module the module to add
+     */
     public void addModule(Module module) {
-        if (module == null) {
-            throw new IllegalArgumentException("Invalid module");
-        }
         if (!modules.contains(module)) {
             modules.add(module);
         }
     }
+
+    /**
+     * Checks if this lecturer teaches a module.
+     *
+     * @param courseID the module's course ID, e.g. "CS4013"
+     * @return true if they teach it, false if not
+     */
+    public boolean teaches(String courseID) {
+        for (Module m : modules) {
+            if (m.getCourseID().equals(courseID)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Looks up a student and prints their transcript.
+     *
+     * @param system    the record system holding all students
+     * @param studentID the ID of the student to look up
+     */
+    public void lookUpTranscript(RecordSystem system, int studentID) {
+        Student student = system.findStudent(studentID);
+
+        if (student == null) {
+            System.out.println("Student not found");
+            return;
+        }
+
+        Transcript transcript = new Transcript(student);
+        transcript.print();
+    }
+
+    /**
+     * Submits a grade for a student in one of this lecturer's modules.
+     * The Student class checks the rest (enrolled in the module,
+     * no duplicate original grade, allowed to repeat).
+     *
+     * @param system      the record system holding students and modules
+     * @param studentID   the student the grade is for
+     * @param courseID    the module, e.g. "CS4013"
+     * @param grade       the grade, e.g. "B2"
+     * @param attemptType ORIGINAL, ANNUAL_REPEAT or LINK_IN_REPEAT
+     */
+    public void submitResult(RecordSystem system, int studentID, String courseID,
+                             String grade, AttemptType attemptType) {
+
+        // 1. Lecturers can only submit grades for their own modules
+        if (!teaches(courseID)) {
+            System.out.println("You don't teach this module");
+            return;
+        }
+
+        // 2. Find the module and the student
+        Module module = system.findModule(courseID);
+        Student student = system.findStudent(studentID);
+
+        if (module == null || student == null) {
+            System.out.println("Module or student not found");
+            return;
+        }
+
+        // 3. Give the grade to the student
+        student.submitGrade(module, grade, attemptType);
+        System.out.println("Grade submitted");
+    }
+
+    // Used when printing a faculty member
+    public String toString() {
+        return facultyID + " " + name;
+    }
+
+
+
 }
