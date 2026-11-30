@@ -104,4 +104,26 @@ public class Faculty {
             System.out.println("You don't teach this module");
             return;
         }
+    }
+
+        // 2. Find the module and the student
+        Module module = system.findModule(courseID);
+        Student student = system.findStudent(studentID);
+
+        if (module == null || student == null) {
+            System.out.println("Module or student not found");
+            return;
+        }
+
+        // 3. Give the grade to the student
+        student.submitGrade(module, grade, attemptType);
+        System.out.println("Grade submitted");
+
+    // Used when printing a faculty member
+    public String toString() {
+        return facultyID + " " + name;
+    }
+
+
+
 }
