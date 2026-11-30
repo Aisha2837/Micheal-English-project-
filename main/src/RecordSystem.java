@@ -14,7 +14,7 @@ public class RecordSystem {
     private HashMap<String, Module> modules;
 
 
-    // constructor
+    /** Creates an empty record system with no students or modules. */
     public RecordSystem() {
         this.students = new HashMap<>();
         this.modules = new HashMap<>();
@@ -24,6 +24,11 @@ public class RecordSystem {
     /**
      * Creates a student and registers it with the system.
      *
+     * @param name        the student's name
+     * @param programme   the programme the student is on
+     * @param yearOfStudy the student's current year of study
+     * @param semester    the student's current semester (1 or 2)
+     * @return the new, registered student
      * @throws IllegalArgumentException if the student's details are invalid
      *                                  (nothing is registered in that case)
      */
@@ -39,6 +44,12 @@ public class RecordSystem {
      * If a module with this course ID already exists, a warning is printed and
      * that existing module is returned instead; the new details are ignored, so
      * a course ID is only ever backed by one Module object.
+     *
+     * @param courseID the module's course ID, e.g. "CS4013"
+     * @param name     the module's name
+     * @param credits  the module's credits
+     * @param semester the semester the module runs in (1 or 2)
+     * @return the new module, or the existing one with this course ID
      */
     public Module createModule(String courseID, String name, int credits, int semester) {
         Module existing = modules.get(courseID);
@@ -54,19 +65,38 @@ public class RecordSystem {
     }
 
 
-    /** Creates a standard 6-credit module and registers it with the system. */
+    /**
+     * Creates a standard 6-credit module and registers it with the system.
+     * Behaves like the four-argument version, including the warning and
+     * returning the existing module for a duplicate course ID.
+     *
+     * @param courseID the module's course ID, e.g. "CS4013"
+     * @param name     the module's name
+     * @param semester the semester the module runs in (1 or 2)
+     * @return the new module, or the existing one with this course ID
+     */
     public Module createModule(String courseID, String name, int semester) {
         return createModule(courseID, name, 6, semester);
     }
 
 
-    // find student by ID, null if not found
+    /**
+     * Finds a student by ID.
+     *
+     * @param studentID the student's ID
+     * @return the student, or null if there is no student with that ID
+     */
     public Student findStudent(int studentID) {
         return students.get(studentID);
     }
 
 
-    // find module by course ID, null if not found
+    /**
+     * Finds a module by course ID.
+     *
+     * @param courseID the module's course ID, e.g. "CS4013"
+     * @return the module, or null if there is no module with that course ID
+     */
     public Module findModule(String courseID) {
         return modules.get(courseID);
     }

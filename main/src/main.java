@@ -19,6 +19,9 @@ import java.util.Map;
  */
 public class main {
 
+    private main() {
+    }
+
     private static final String DEFAULT_DATA = "main/testdata.csv";
     private static final String OUTPUT_DIR = "output";
 
@@ -32,6 +35,14 @@ public class main {
     private static final Map<String, Faculty> faculty = new LinkedHashMap<>();
     private static final Map<String, Student> students = new LinkedHashMap<>();
 
+    /**
+     * Loads the CSV test data, runs every row, prints the transcripts and
+     * exits with 0 if every check passed (1 if any failed, 2 if the file
+     * could not be read).
+     *
+     * @param args optional path to a CSV data file (default main/testdata.csv)
+     * @throws IOException if a transcript CSV cannot be written
+     */
     public static void main(String[] args) throws IOException {
         String path = args.length > 0 ? args[0] : DEFAULT_DATA;
         if (!new File(path).exists() && new File("testdata.csv").exists()) {

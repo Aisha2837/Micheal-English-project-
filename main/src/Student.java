@@ -309,6 +309,9 @@ public class Student {
      * The grade an attempt actually counts as. An annual repeat is capped at C3,
      * so a repeat result better than C3 counts (and is shown) as C3.
      * Every other attempt counts as the grade that was awarded.
+     *
+     * @param attempt the grade attempt to look at
+     * @return the grade the attempt counts as, e.g. "C3"
      */
     public String getCountedGrade(GradeAttempt attempt) {
         Grade grade = Grade.valueOf(attempt.getGrade());
