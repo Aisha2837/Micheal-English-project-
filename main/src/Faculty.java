@@ -41,10 +41,12 @@ public class Faculty {
         this.name = name;
     }
 
+    /**
+     * Adds a module to the list this lecturer teaches.
+     *
+     * @param module the module to add
+     */
     public void addModule(Module module) {
-        if (module == null) {
-            throw new IllegalArgumentException("Invalid module");
-        }
         if (!modules.contains(module)) {
             modules.add(module);
         }
