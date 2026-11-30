@@ -2,28 +2,32 @@ import java.util.ArrayList;
 
 /**
  * A faculty member (lecturer) at UL.
- * a member can look up any student's transcript 
+ * A faculty member can look up any student's transcript
  * and submit grades for the modules they teach.
  */
 public class Faculty {
-    //Attributes
-    private final String facultyID;
-    private String name;
-    private ArrayList<Module> modules; 
-/**
- * creates a faculty member. 
- * 
- * @param facultyID the faculty member's ID
- * @param name the faculty member's name
- */
 
+    /** The faculty member's ID, e.g. "F001". */
+    private final String facultyID;
+
+    /** The faculty member's name. */
+    private String name;
+
+    /** The modules this faculty member teaches. */
+    private ArrayList<Module> modules;
+
+    /**
+     * Creates a faculty member who does not teach any modules yet.
+     *
+     * @param facultyID the faculty member's ID, e.g. "F001"
+     * @param name      the faculty member's name
+     */
     public Faculty(String facultyID, String name) {
         this.facultyID = facultyID;
         this.name = name;
         this.modules = new ArrayList<>();
     }
 
-    //Getters 
     /**
      * Returns the faculty member's ID.
      *
@@ -38,7 +42,6 @@ public class Faculty {
      *
      * @return the name
      */
-
     public String getName() {
         return name;
     }
@@ -48,36 +51,33 @@ public class Faculty {
      *
      * @return the list of modules
      */
-
     public ArrayList<Module> getModules() {
         return modules;
     }
 
-    //Setters
-    
     /**
      * Changes the faculty member's name.
      *
      * @param name the new name
      */
-
     public void setName(String name) {
         this.name = name;
     }
 
     /**
-     * Adds a module to the list this lecturer teaches.
+     * Adds a module to the list this faculty member teaches.
+     * A module already in the list is not added twice.
      *
      * @param module the module to add
      */
     public void addModule(Module module) {
         if (!modules.contains(module)) {
             modules.add(module);
-        } 
+        }
     }
 
     /**
-     * Checks if this lecturer teaches a module.
+     * Checks if this faculty member teaches a module.
      *
      * @param courseID the module's course ID, e.g. "CS4013"
      * @return true if they teach it, false if not
@@ -93,6 +93,7 @@ public class Faculty {
 
     /**
      * Looks up a student and prints their transcript.
+     * Prints "Student not found" if the ID does not exist.
      *
      * @param system    the record system holding all students
      * @param studentID the ID of the student to look up
@@ -110,10 +111,17 @@ public class Faculty {
     }
 
     /**
+<<<<<<< Updated upstream
      * Submits a grade for a student in one of this lecturer's modules.
      * The Student class checks the rest (enrolled in the module,
      * no duplicate original grade, allowed to repeat). If a rule is broken,
      * a "Grade not submitted" message with the reason is printed.
+=======
+     * Submits a grade for a student in one of this faculty member's modules.
+     * The grade is refused if they do not teach the module. The Student
+     * class then checks the rest (enrolled in the module, no duplicate
+     * original grade, allowed to repeat).
+>>>>>>> Stashed changes
      *
      * @param system      the record system holding students and modules
      * @param studentID   the student the grade is for
@@ -124,7 +132,7 @@ public class Faculty {
     public void submitResult(RecordSystem system, int studentID, String courseID,
                              String grade, AttemptType attemptType) {
 
-        // 1. Lecturers can only submit grades for their own modules
+        // 1. Faculty can only submit grades for their own modules
         if (!teaches(courseID)) {
             System.out.println("You don't teach this module");
             return;
@@ -155,10 +163,11 @@ public class Faculty {
      *
      * @return e.g. "F001 Dr Murphy"
      */
+<<<<<<< Updated upstream
+=======
+    @Override
+>>>>>>> Stashed changes
     public String toString() {
         return facultyID + " " + name;
     }
-
-
-
 }
