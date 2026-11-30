@@ -49,6 +49,18 @@ class RecordSystemTest {
     }
 
     @Test
+    void invalidModuleIsNotRegistered() {
+        RecordSystem system = new RecordSystem();
+
+        assertThrows(IllegalArgumentException.class, () -> system.createModule(null, "Name", 1));
+        assertThrows(IllegalArgumentException.class, () -> system.createModule("", "Name", 1));
+        assertThrows(IllegalArgumentException.class, () -> system.createModule("CS1", "Name", 0, 1));
+        assertThrows(IllegalArgumentException.class, () -> system.createModule("CS1", "Name", 6, 3));
+        assertNull(system.findModule("CS1"));
+        assertNull(system.findModule(null));
+    }
+
+    @Test
     void invalidStudentIsNotRegistered() {
         RecordSystem system = new RecordSystem();
 

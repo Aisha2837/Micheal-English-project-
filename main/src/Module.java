@@ -30,10 +30,25 @@ public class Module {
      * @param name     the module's name, e.g. "Final Year Project"
      * @param credits  the module's credits (must be above 0)
      * @param semester the semester it runs in: 1 or 2
-     * @throws IllegalArgumentException if credits or semester are invalid
+     * @throws IllegalArgumentException if the course ID or name is null or blank,
+     *                                  the credits are 0 or less, or the semester
+     *                                  is not 1 or 2
      */
     
     public Module(String courseID, String name, int credits, int semester) {
+        if (courseID == null || courseID.trim().isEmpty()) {
+            throw new IllegalArgumentException("Invalid course ID");
+        }
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Invalid module name");
+        }
+        if (credits <= 0) {
+            throw new IllegalArgumentException("Credits must be above 0");
+        }
+        if (semester != 1 && semester != 2) {
+            throw new IllegalArgumentException("Semester must be either 1 or 2");
+        }
+
         this.courseID = courseID;
         this.name = name;
         this.credits = credits;
@@ -87,9 +102,13 @@ public class Module {
      * Changes the module's name.
      *
      * @param name the new name
+     * @throws IllegalArgumentException if the name is null or blank
      */
 
     public void setName(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Invalid module name");
+        }
         this.name = name;
     }
 
@@ -102,7 +121,7 @@ public class Module {
      */
     
     public void setCredits(int credits) {
-        if (credits < 0) {
+        if (credits <= 0) {
             throw new IllegalArgumentException("Credits must be above 0");
         }
         this.credits = credits;

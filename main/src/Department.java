@@ -20,8 +20,16 @@ public class Department {
      *
      * @param departmentID the department's ID
      * @param name         the department's name
+     * @throws IllegalArgumentException if the ID is 0 or less, or the name is null or blank
      */
     public Department(int departmentID, String name) {
+        if (departmentID <= 0) {
+            throw new IllegalArgumentException("Invalid department ID");
+        }
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Invalid department name");
+        }
+
         this.departmentID = departmentID;
         this.name = name;
         this.programmes = new HashMap<>();
@@ -32,8 +40,12 @@ public class Department {
      * already in the department, a message is printed and nothing is added.
      *
      * @param programme the programme to add
+     * @throws IllegalArgumentException if the programme is null
      */
     public void addProgramme(Programme programme) {
+        if (programme == null) {
+            throw new IllegalArgumentException("Invalid programme");
+        }
         if (programmes.containsKey(programme.getProgrammeID())) {
             System.out.println("Programme ID already exists");
             return;
@@ -50,8 +62,12 @@ public class Department {
      * @param programmeID the ID of the programme to review
      * @param allStudents every student to search through
      * @return the students on that programme (empty if there are none)
+     * @throws IllegalArgumentException if the student collection is null
      */
     public ArrayList<Student> reviewProgression(int programmeID, Collection<Student> allStudents) {
+        if (allStudents == null) {
+            throw new IllegalArgumentException("Invalid student collection");
+        }
         ArrayList<Student> programmeStudents = new ArrayList<>();
         if (!programmes.containsKey(programmeID)) {
             System.out.println("Programme ID does not exist");

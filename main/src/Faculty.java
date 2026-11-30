@@ -21,8 +21,14 @@ public class Faculty {
      *
      * @param facultyID the faculty member's ID, e.g. "F001"
      * @param name      the faculty member's name
+     * @throws IllegalArgumentException if the ID or name is null or blank
      */
     public Faculty(String facultyID, String name) {
+        if (facultyID == null || facultyID.trim().isEmpty()) {
+            throw new IllegalArgumentException("Invalid faculty ID");
+        }
+        validateName(name);
+
         this.facultyID = facultyID;
         this.name = name;
         this.modules = new ArrayList<>();
@@ -59,9 +65,17 @@ public class Faculty {
      * Changes the faculty member's name.
      *
      * @param name the new name
+     * @throws IllegalArgumentException if the name is null or blank
      */
     public void setName(String name) {
+        validateName(name);
         this.name = name;
+    }
+
+    private void validateName(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Invalid faculty name");
+        }
     }
 
     /**
@@ -69,8 +83,12 @@ public class Faculty {
      * A module already in the list is not added twice.
      *
      * @param module the module to add
+     * @throws IllegalArgumentException if the module is null
      */
     public void addModule(Module module) {
+        if (module == null) {
+            throw new IllegalArgumentException("Invalid module");
+        }
         if (!modules.contains(module)) {
             modules.add(module);
         }
@@ -80,9 +98,12 @@ public class Faculty {
      * Checks if this faculty member teaches a module.
      *
      * @param courseID the module's course ID, e.g. "CS4013"
-     * @return true if they teach it, false if not
+     * @return true if they teach it, false if not (or if the course ID is null)
      */
     public boolean teaches(String courseID) {
+        if (courseID == null) {
+            return false;
+        }
         for (Module m : modules) {
             if (m.getCourseID().equals(courseID)) {
                 return true;

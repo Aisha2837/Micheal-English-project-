@@ -22,6 +22,56 @@ class ModuleTest {
     }
 
     @Test
+    void invalidConstructorArgumentsAreRejected() {
+        assertThrows(IllegalArgumentException.class, () -> new Module(null, "Name", 6, 1));
+        assertThrows(IllegalArgumentException.class, () -> new Module("", "Name", 6, 1));
+        assertThrows(IllegalArgumentException.class, () -> new Module("  ", "Name", 6, 1));
+        assertThrows(IllegalArgumentException.class, () -> new Module("CS1", null, 6, 1));
+        assertThrows(IllegalArgumentException.class, () -> new Module("CS1", " ", 6, 1));
+        assertThrows(IllegalArgumentException.class, () -> new Module("CS1", "Name", 0, 1));
+        assertThrows(IllegalArgumentException.class, () -> new Module("CS1", "Name", -6, 1));
+        assertThrows(IllegalArgumentException.class, () -> new Module("CS1", "Name", 6, 0));
+        assertThrows(IllegalArgumentException.class, () -> new Module("CS1", "Name", 6, 3));
+        assertThrows(IllegalArgumentException.class, () -> new Module("CS1", "Name", 0));
+    }
+
+    @Test
+    void validBoundaryValuesAreAccepted() {
+        assertDoesNotThrow(() -> new Module("CS1", "Name", 1, 1));
+        assertDoesNotThrow(() -> new Module("CS1", "Name", 30, 2));
+        assertEquals(6, new Module("CS1", "Name", 2).getCredits());
+    }
+
+    @Test
+    void settersRejectInvalidValues() {
+        Module module = new Module("CS1", "Name", 6, 1);
+
+        assertThrows(IllegalArgumentException.class, () -> module.setCredits(0));
+        assertThrows(IllegalArgumentException.class, () -> module.setCredits(-1));
+        assertThrows(IllegalArgumentException.class, () -> module.setSemester(0));
+        assertThrows(IllegalArgumentException.class, () -> module.setSemester(3));
+        assertThrows(IllegalArgumentException.class, () -> module.setName(null));
+        assertThrows(IllegalArgumentException.class, () -> module.setName(" "));
+
+        assertEquals(6, module.getCredits());
+        assertEquals(1, module.getSemester());
+        assertEquals("Name", module.getName());
+    }
+
+    @Test
+    void settersAcceptValidValues() {
+        Module module = new Module("CS1", "Name", 6, 1);
+
+        module.setCredits(12);
+        module.setSemester(2);
+        module.setName("New name");
+
+        assertEquals(12, module.getCredits());
+        assertEquals(2, module.getSemester());
+        assertEquals("New name", module.getName());
+    }
+
+    @Test
     void moduleIsNotEqualToNullOrOtherTypes() {
         Module module = new Module("CS4013", "X", 1);
 

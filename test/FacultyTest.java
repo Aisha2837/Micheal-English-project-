@@ -35,6 +35,34 @@ class FacultyTest {
     }
 
     @Test
+    void invalidFacultyDetailsAreRejected() {
+        assertThrows(IllegalArgumentException.class, () -> new Faculty(null, "Dr Lee"));
+        assertThrows(IllegalArgumentException.class, () -> new Faculty(" ", "Dr Lee"));
+        assertThrows(IllegalArgumentException.class, () -> new Faculty("F1", null));
+        assertThrows(IllegalArgumentException.class, () -> new Faculty("F1", ""));
+        assertThrows(IllegalArgumentException.class, () -> lecturer.setName(" "));
+        assertEquals("Dr Lee", lecturer.getName());
+    }
+
+    @Test
+    void nullModuleCannotBeAdded() {
+        assertThrows(IllegalArgumentException.class, () -> lecturer.addModule(null));
+        assertEquals(1, lecturer.getModules().size());
+    }
+
+    @Test
+    void teachesNullCourseIdIsFalse() {
+        assertFalse(lecturer.teaches(null));
+    }
+
+    @Test
+    void duplicateModuleObjectWithSameCourseIdIsNotAddedTwice() {
+        lecturer.addModule(new Module(taught.getCourseID(), "Same code, new object", 6, 1));
+
+        assertEquals(1, lecturer.getModules().size());
+    }
+
+    @Test
     void teachesOnlyTheModulesAdded() {
         assertTrue(lecturer.teaches(taught.getCourseID()));
         assertFalse(lecturer.teaches(notTaught.getCourseID()));

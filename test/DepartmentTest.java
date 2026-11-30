@@ -49,6 +49,32 @@ class DepartmentTest {
     }
 
     @Test
+    void invalidDepartmentDetailsAreRejected() {
+        assertThrows(IllegalArgumentException.class, () -> new Department(0, "CS"));
+        assertThrows(IllegalArgumentException.class, () -> new Department(-1, "CS"));
+        assertThrows(IllegalArgumentException.class, () -> new Department(1, null));
+        assertThrows(IllegalArgumentException.class, () -> new Department(1, "  "));
+    }
+
+    @Test
+    void nullProgrammeCannotBeAdded() {
+        Department dept = Fixtures.department();
+
+        assertThrows(IllegalArgumentException.class, () -> dept.addProgramme(null));
+    }
+
+    @Test
+    void reviewProgressionRejectsANullStudentCollection() {
+        Department dept = Fixtures.department();
+        Programme programme = new Programme(Fixtures.uniqueId(), "BSc", ProgrammeType.TAUGHT,
+                ProgrammeLevel.UNDERGRADUATE, dept);
+        dept.addProgramme(programme);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> dept.reviewProgression(programme.getProgrammeID(), null));
+    }
+
+    @Test
     void addingTheSameProgrammeTwiceIsReported() {
         Department dept = Fixtures.department();
         Programme programme = new Programme(Fixtures.uniqueId(), "BSc", ProgrammeType.TAUGHT,
