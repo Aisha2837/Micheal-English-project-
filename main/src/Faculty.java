@@ -111,17 +111,10 @@ public class Faculty {
     }
 
     /**
-<<<<<<< Updated upstream
      * Submits a grade for a student in one of this lecturer's modules.
      * The Student class checks the rest (enrolled in the module,
      * no duplicate original grade, allowed to repeat). If a rule is broken,
      * a "Grade not submitted" message with the reason is printed.
-=======
-     * Submits a grade for a student in one of this faculty member's modules.
-     * The grade is refused if they do not teach the module. The Student
-     * class then checks the rest (enrolled in the module, no duplicate
-     * original grade, allowed to repeat).
->>>>>>> Stashed changes
      *
      * @param system      the record system holding students and modules
      * @param studentID   the student the grade is for
@@ -163,10 +156,6 @@ public class Faculty {
      *
      * @return e.g. "F001 Dr Murphy"
      */
-<<<<<<< Updated upstream
-=======
-    @Override
->>>>>>> Stashed changes
     public String toString() {
         return facultyID + " " + name;
     }
