@@ -2,7 +2,7 @@ import java.util.ArrayList;
 
 /**
  * A faculty member (lecturer) at UL.
- * a membe can look up any student's transcript 
+ * a member can look up any student's transcript 
  * and submit grades for the modules they teach.
  */
 public class Faculty {
@@ -23,7 +23,7 @@ public class Faculty {
         this.modules = new ArrayList<>();
     }
 
-    //Getters
+    //Getters 
     public String getFacultyID() {
         return facultyID;
     }
