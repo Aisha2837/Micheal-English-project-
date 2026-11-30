@@ -8,5 +8,32 @@ Group project for CS4013 Software Development Project (AY 2026/27).
 - Faculty and Module - Alfi
 - Transcript - Pooja
 
+## How to run
 
+Requires Java 17 or newer. Run these from the project root.
+
+```
+javac -d target/classes main/src/*.java
+java -cp target/classes main
+```
+
+`main` reads the test data, builds the whole system from it (department, programmes,
+modules, lecturers, students, grades), runs every row, prints PASS or FAIL for each,
+then prints each student's transcript. No input is needed. To use a different data
+file, pass its path: `java -cp target/classes main path/to/other.csv`.
+
+## Where the files are
+
+| What | Where |
+|------|-------|
+| Source code, including the `main` method | `main/src/` (`main/src/main.java`) |
+| CSV test data (the file the program runs from) | `main/testdata.csv` |
+| Exported transcripts (created when it runs) | `output/transcript_<studentId>.csv` |
+| JUnit tests | `test/` |
+
+The first lines of `main/testdata.csv` explain each row type.
+
+## Running the JUnit tests
+
+With Maven installed: `mvn test`
 
